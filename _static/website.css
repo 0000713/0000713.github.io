@@ -1,0 +1,466 @@
+/* The look of the site: Apple.com-like styling on top of Furo. */
+
+/* ---------- The five font sizes of the whole site: change them here ---------- */
+body {
+  --title: 46px;    /* the name on the first page, each page's title */
+  --heading: 29px;  /* the headings inside a page */
+  --subtitle: 21px; /* the summary, the line under a title, smaller headings, the titles of big cards */
+  --text: 18px;     /* body text, the titles of small cards, the Research cards' subtitles */
+  --small: 15.5px;  /* dates, labels, chips, menus, code */
+  /* The two sizes the Base's shared.css leaves to each site (its code blocks' labels, its sidebar's links) */
+  --code-label-size: var(--small);
+  --sidebar-link-size: 14px;
+}
+/* The two sidebars keep their own, smaller sizes: the menu on the left, "On this page" on the right */
+.sidebar-drawer { --text: 17px; --small: 14px; }
+body { --toc-font-size: 14px; --toc-title-font-size: 14px; }
+/* The empty space above each section's heading, on every page, and at the left and right of the text on narrow
+   windows, tablets and phones (Layout, below) */
+body { --section-gap: 48px; --side-margin: 40px; }
+/* Tablets, then phones: smaller titles and gaps; on phones all five sizes are smaller */
+@media (max-width: 63em) { body { --title: 38px; --section-gap: 42px; } }
+@media (max-width: 40em) {
+  body { --title: 32px; --heading: 24px; --subtitle: 19px; --text: 16px; --small: 14px; --section-gap: 36px; --side-margin: 24px; }
+  .sidebar-drawer { --text: 16px; }
+}
+/* The rounded corners of every card (the Homepage's photos too), and of every image inside one */
+body { --card-corner: 18px; --image-corner: 12px; }
+
+/* ---------- Layout ---------- */
+/* Below 67em Furo leaves only 1em beside the text. Here every page, the Homepage too, has the same margins and the
+   same widest text (46em, as on a wide window). */
+@media (max-width: 67em) {
+  .content { box-sizing: border-box; width: 100%; max-width: calc(46em + 2 * var(--side-margin)); padding: 0 var(--side-margin); }
+  .main, .content { min-width: 0; } /* a long line of code scrolls in its box, and does not widen the page */
+}
+
+/* Light mode only (templates/base.html): no theme toggle, and no dark rules here (the Base's shared.css has
+   some for the Notes Sites, never used on this site). */
+.theme-toggle-container { display: none !important; }
+
+/* Card kinds: Projects orange (a little darker as text), Publications blue, Events green. The Research cards: purple
+   and teal. */
+body { --proj: #c45500; --proj-text: #b04c00; --pub: #0066cc; --event: #248a3d; --purple: #8944ab; --teal: #0a7c8c; --accent: var(--color-brand-content); }
+/* Every colored block has its color in --block: a Card, the top of its Details page, a Research card */
+.project, .details-header:has(.project) { --block: var(--proj); }
+.publication, .details-header:has(.publication) { --block: var(--pub); }
+.event, .details-header:has(.event) { --block: var(--event); }
+.purple { --block: var(--purple); }
+.teal { --block: var(--teal); }
+/* Its pastel is a share of that color: raise it for a stronger one. Orange and blue are strong colors, so theirs are
+   paler, for the text on them to read easily. */
+.tl-card, .latest-card, .details-header { background: color-mix(in srgb, var(--block) 5%, var(--color-background-primary)); }
+.tl-card.event, .latest-card.event, .details-header:has(.event), .research-card { background: color-mix(in srgb, var(--block) 9%, var(--color-background-primary)); }
+/* Under the pointer a Card rises a little, with a soft shadow in its own color */
+:is(.tl-card, .latest-card):hover { transform: translateY(-2px); box-shadow: 0 10px 30px color-mix(in srgb, var(--block) 20%, transparent); }
+/* The image in a colored block has a thin outline: this share of the block's color. Raise it for a stronger one. */
+body { --outline: 45%; }
+.tl-img, .latest-img, .details-img, .research-img { box-sizing: border-box; border: 1.5px solid color-mix(in srgb, var(--block) var(--outline), var(--color-background-primary)); border-radius: var(--image-corner); background: #fff; }
+/* A figure (.png, .jpeg, .svg) is shown whole, on white: it keeps its axes. A picture (.jpg: a render or a photo)
+   fills its box, cut at its edges. */
+.tl-img, .latest-img, .details-img { object-fit: contain; }
+:is(.tl-img, .latest-img, .details-img)[src$=".jpg"] { object-fit: cover; }
+
+/* ---------- Type ---------- */
+article { font-size: var(--text); line-height: 1.47; letter-spacing: -0.01em; }
+article h1 { font-size: var(--title); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; margin-top: .6em; }
+article h2, .home-h2 { font-family: var(--font-stack--headings); font-size: var(--heading); font-weight: 700; letter-spacing: -0.02em; margin: var(--section-gap) -.5rem .65em; } /* Furo pads headings by .5rem for the ¶ link: these margins undo it on both sides */
+article h3 { font-family: var(--font-stack--headings); font-size: var(--subtitle); font-weight: 600; letter-spacing: -0.01em; margin: 1.4em -.5rem .4em; }
+article :is(h4, h5, h6) { font-size: var(--text); }
+/* What Furo sizes itself: code, boxes, the footer and "On this page" */
+article code.literal, article .highlight pre, article .admonition, article .admonition-title { font-size: var(--small); }
+.related-pages .page-info .context, .related-pages .page-info .title, .bottom-of-page, .bottom-of-page .left-details { font-size: var(--small); }
+/* Body text is justified everywhere, with hyphenation so lines don't open wide gaps */
+article p, article li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.page-lede { font-size: var(--subtitle); color: var(--color-foreground-secondary); margin-bottom: 1.5em; }
+/* The line under a Card's title: its kind, then its label or date, set apart by a space, all in the kind's
+   color. Small, in plain case and medium weight, so it reads clearly below the title. */
+.kind-line { display: flex; flex-wrap: wrap; gap: 0 .9em; margin: 0; font-size: var(--small); font-weight: 500; text-align: left; }
+.kind-line.project { color: var(--proj-text); } .kind-line.publication { color: var(--pub); } .kind-line.event { color: var(--event); }
+.chev { color: var(--accent); font-size: var(--small); white-space: nowrap; }
+.tl a, .latest a, .tool-grid a, .tiles a, .site-brand, .site-contacts a { text-decoration: none; }
+
+/* ---------- Sidebar: narrow, bold name, contacts at the bottom ---------- */
+@media (min-width: 63.01em) {
+  .sidebar-drawer { width: 232px; min-width: 232px; justify-content: flex-start; }
+  .sidebar-container { width: 100%; }
+  /* Every page's text starts at the same place, right after the sidebar,
+     whatever its width (the Homepage is wider) and whether or not it has
+     an "On this page" column. Centring it made the left gap differ. */
+  .content { margin-left: 0; margin-right: auto; }
+}
+/* "On this page" stands right beside the text, however wide the window is */
+@media (min-width: 82.01em) { .content { margin-right: 0; } }
+.site-brand { display: block; padding: 1.7rem 1.25rem 1.5rem; }
+.site-name { display: block; font-size: var(--text); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-foreground-primary); }
+.site-subtitle { display: block; margin-top: .2rem; font-size: var(--small); line-height: 1.35; color: var(--color-foreground-secondary); }
+.sidebar-tree { margin-top: 0; }
+/* The links themselves (their shape, the slide under the pointer, the selected page) are the Base's shared.css */
+/* A Section with sub-pages keeps Furo's expand arrow, as in the Notes Sites: its sub-pages
+   (Notes, References) can be opened from any page, not only from inside the Section.
+   The arrow is narrow and sits inside the link's rounded box, so a long title ("Theoretical and
+   Computational Chemistry") keeps the width it has without one and wraps on two lines, not three */
+.sidebar-tree li.has-children > .reference { padding-right: 1.5rem; }
+.sidebar-tree li.has-children > .reference:hover { padding-right: 1.25rem; }
+.sidebar-tree .toctree-checkbox ~ label { width: 1.5rem; right: .6rem; background: none; }
+/* Sub-pages sit indented under their Section, slightly smaller */
+.sidebar-tree ul ul { margin-left: .8rem; }
+.sidebar-tree .toctree-l2 > .reference, .sidebar-tree .toctree-l3 > .reference { font-size: var(--small); padding-top: .32rem; padding-bottom: .32rem; }
+.site-contacts { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem .8rem; padding: 1rem 1.25rem 1.5rem; border-top: 1px solid var(--color-sidebar-background-border); font-size: var(--small); }
+.site-contacts a, .site-contacts .email { display: inline-flex; align-items: center; gap: .35rem; color: var(--color-foreground-secondary); }
+.site-contacts .email { grid-column: 1 / -1; }
+.site-contacts svg { width: 15px; height: 15px; flex: none; }
+.site-contacts a:hover { color: var(--accent); }
+.site-copyright { margin: 0; padding: 0 1.25rem 1.5rem; font-size: var(--small); line-height: 1.4; color: var(--color-foreground-muted); }
+
+/* ---------- The top bar of tablets and phones: the menu button, the name, the "On this page" button ---------- */
+/* Frosted glass, like the sidebar of a wide window; Furo's shadow on a scrolled page is replaced by the thin line */
+.mobile-header, .mobile-header.scrolled { background: rgb(255 255 255 / .78); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid var(--color-background-border); box-shadow: none; }
+/* Both sides take the same width, so the name is centered with or without a button on the right */
+.mobile-header .header-left, .mobile-header .header-right { flex: 1; }
+.mobile-header .header-right { justify-content: flex-end; }
+.mobile-header .header-left label, .mobile-header .header-right label { width: auto; }
+.mobile-header .brand { font-family: var(--font-stack--headings); font-size: var(--text); font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+/* On a narrow computer window the "On this page" button is beside the title, not in the bar: it looks the same there */
+:is(.mobile-header, .content-icon-container .toc-overlay-icon) .icon { flex: none; display: flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); }
+:is(.mobile-header, .content-icon-container .toc-overlay-icon) .icon svg { width: 1.15rem; height: 1.15rem; }
+/* On the Homepage the name is already the big title: the bar shows it once that title has scrolled away (website.js) */
+body:has(.hero) .mobile-header .header-center { opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; }
+body:has(.hero) .mobile-header.past-title .header-center { opacity: 1; visibility: visible; }
+
+/* ---------- Timeline ---------- */
+/* The same at every width: the year, then each Card as wide as the text, its date in bold above it and its image on
+   top of its text */
+.tl-year { display: flex; align-items: center; gap: .7em; margin: 1.8em 0 .6em; }
+.tl-year:first-child { margin-top: 0; }
+.tl-year span { font-family: var(--font-stack--headings); font-size: var(--heading); font-weight: 700; letter-spacing: -0.02em; }
+.tl-year::after { content: ""; flex: 1; height: 1px; background: var(--color-foreground-muted); opacity: .45; }
+.tl-row { position: relative; margin-bottom: 1.6em; }
+.tl-date { display: block; margin-bottom: .5em; font-weight: 700; }
+.tl-card { position: relative; display: grid; gap: .9em; padding: 1em; border-radius: var(--card-corner); transition: transform .2s ease, box-shadow .2s ease; }
+.tl-img { width: 100%; height: auto; max-height: 24rem; }
+.tl-text { padding: 0 .3em .2em; }
+.tl-card .kind-line { margin-bottom: .35em; }
+.tl-title { display: block; margin: 0 0 .2em; font-family: var(--font-stack--headings); font-size: var(--subtitle); font-weight: 600; line-height: 1.28; letter-spacing: -0.015em; color: var(--color-foreground-primary) !important; }
+.stretched::after { content: ""; position: absolute; inset: 0; border-radius: var(--card-corner); } /* the whole Card opens the Details page */
+.tl-authors { margin: 0 0 .15em; font-size: var(--small); text-align: left; }
+.tl-sub { margin: 0; font-size: var(--small); color: var(--color-foreground-secondary); }
+.tl-sum { margin: .5em 0 0; }
+/* On tablets and phones the summary is not justified: its few short lines would open wide gaps between the words */
+@media (max-width: 67em) { .tl-sum { text-align: left; hyphens: manual; -webkit-hyphens: manual; text-wrap: pretty; } }
+.tl-foot { display: flex; align-items: center; justify-content: space-between; gap: 1em; margin-top: .75em; }
+.pills { display: flex; flex-wrap: wrap; gap: .4em; }
+.pill { position: relative; z-index: 1; /* above the stretched link, so pills open their own target */
+  font-size: var(--small); font-weight: 500; line-height: 1; padding: .5em 1em; border-radius: 999px; background: var(--color-background-primary); color: var(--color-foreground-primary) !important; border: 1px solid var(--color-background-border); }
+.pill:hover { border-color: var(--accent); color: var(--accent) !important; }
+
+/* ---------- Details header: the top of a Details page, built from its Card ---------- */
+/* A block in its Card's color, as wide as the text: what it says on the left, the image on the right. On phones the
+   image is below. */
+.details-header { margin: .6em 0 1.6em; padding: 1.1em 1.2em 1.2em; border-radius: var(--card-corner); }
+.details-meta { display: flex; flex-wrap: wrap; gap: 0 1.2em; margin: .3em 0 0; font-size: var(--small); color: var(--color-foreground-secondary); text-align: left; }
+.details-authors { margin: .35em 0 0; font-size: var(--small); text-align: left; }
+.details-header .pills { margin-top: .9em; }
+.details-header .pills a { text-decoration: none; }
+.details-img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; margin: 1.1em 0 0; }
+@media (min-width: 40.01em) {
+  .details-header { display: grid; grid-template-columns: 1fr 17em; grid-template-rows: auto auto auto auto 1fr; column-gap: 1.6em; }
+  .details-header > * { grid-column: 1; }
+  .details-header > .details-img { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+}
+
+/* The Cite block of a Publication's Details page, with its Copy button in the top right corner */
+.cite-box { position: relative; }
+.copy-button { position: absolute; top: .55em; right: .55em; z-index: 1; cursor: pointer; font: inherit; font-size: var(--small); font-weight: 500; line-height: 1; padding: .5em 1em; border-radius: 999px; background: var(--color-background-primary); color: var(--color-foreground-primary); border: 1px solid var(--color-background-border); }
+.copy-button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Homepage ---------- */
+.content:has(.hero) { width: min(70em, 100%); }
+/* The photos, with the rounded corners of the cards and the same left and right edges as everything below them; they scroll with the page. */
+.hero { clear: both; /* below Furo's floating theme buttons, not beside them */
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--card-corner); margin: 0 0 2.2em; background: var(--color-background-secondary); }
+.hero-track { display: flex; height: 100%; transition: transform .7s cubic-bezier(.4, 0, .2, 1); }
+.hero-photo { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+/* Thin white arrows with a soft shadow, seen only while the pointer is on the photo. Each button is a strip as tall
+   as the photo, wider than its arrow, so the arrow pops as soon as the pointer comes near it. */
+.hero-arrow { position: absolute; top: 0; bottom: 0; z-index: 1; width: 11%; padding: 0 1rem; border: 0; background: none; display: flex; align-items: center; cursor: pointer; color: #fff; opacity: 0; transition: opacity .3s; }
+.hero-arrow.prev { left: 0; justify-content: flex-start; } .hero-arrow.next { right: 0; justify-content: flex-end; }
+.hero-arrow svg { flex: none; width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, .55)) drop-shadow(0 1px 5px rgba(0, 0, 0, .35)); transition: transform .25s cubic-bezier(.3, 1.6, .6, 1), stroke-width .25s; }
+.hero:hover .hero-arrow { opacity: .8; }
+.hero .hero-arrow:is(:hover, :focus-visible) { opacity: 1; }
+.hero-arrow:is(:hover, :focus-visible) svg { stroke-width: 1.8; }
+.hero-arrow.prev:is(:hover, :focus-visible) svg { transform: translateX(-4px) scale(1.25); }
+.hero-arrow.next:is(:hover, :focus-visible) svg { transform: translateX(4px) scale(1.25); }
+@media (hover: none) { .hero-arrow { display: none; } } /* a touch screen has no pointer: there the photos are swiped (website.js) */
+/* The dots, the shown photo's one longer. Each button is larger than its dot, to be easy to tap. */
+.hero-dots { position: absolute; left: 50%; bottom: 0; z-index: 1; transform: translateX(-50%); display: flex; }
+.hero-dots button { padding: 14px 4px; border: 0; background: none; cursor: pointer; }
+.hero-dots button::before { content: ""; display: block; width: 7px; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .65); box-shadow: 0 0 3px rgba(0, 0, 0, .55); transition: width .3s, background .3s; }
+.hero-dots button.on::before { width: 20px; background: #fff; }
+/* Sergi's name (the page's heading) and the summary */
+article:has(.hero) h1 { margin: 0 -.5rem; letter-spacing: -0.03em; line-height: 1.05; }
+.home-lede { margin: .45em 0 1.6em; font-size: var(--subtitle); line-height: 1.4; color: var(--color-foreground-secondary); }
+.home-lede p { margin: 0; }
+/* A thin grey line between the short bio and the Topics of interest */
+.home-rule { border: 0; border-top: 1px solid var(--color-background-border); margin: var(--section-gap) 0 0; }
+.lead { font-size: var(--text); line-height: 1.42; letter-spacing: -0.015em; }
+.lead p { margin: 0; }
+.home-center { text-align: center; }
+/* On phones the summary is as small as the text: justified in larger letters, its lines had wide gaps */
+@media (max-width: 40em) { .home-lede { font-size: var(--text); } .home-center { text-align: left; } }
+
+/* The Research cards: rounded boxes tinted with their color, the title in black, the subtitle below it in
+   the full color, text beside the image */
+.research-card { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5em; align-items: center; margin: 0 0 1.5em; padding: 2em; border-radius: var(--card-corner); }
+.research-card.reverse .research-text { order: 2; }
+.research-title { font-family: var(--font-stack--headings); font-size: var(--heading); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; margin: 0; text-align: left; }
+.research-subtitle { font-family: var(--font-stack--headings); font-size: var(--text); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; margin: .3em 0 .7em; text-align: left; color: var(--block); }
+.research-para p { margin: 0; }
+/* On phones not justified, unlike the rest: the card leaves it too narrow a column */
+@media (max-width: 40em) { .research-para p { text-align: left; hyphens: manual; -webkit-hyphens: manual; text-wrap: pretty; } }
+/* Its box holds the image, which has a margin inside it if it is a figure */
+.research-img { aspect-ratio: 4 / 3; overflow: hidden; }
+.research-img img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 1em; box-sizing: border-box; }
+.research-img img[src$=".jpg"] { object-fit: cover; padding: 0; }
+
+/* "Latest" and "See all ›" on one line, sharing a baseline. The space above and below is the row's, not
+   the heading's own, so "See all" cannot slip below the heading's line. */
+.latest-head { display: flex; align-items: baseline; justify-content: space-between; margin: var(--section-gap) 0 calc(.65 * var(--heading)); }
+.latest-head .home-h2 { margin: 0 -.5rem; }
+.latest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; margin-bottom: 1.5em; }
+.latest-card { position: relative; display: flex; flex-direction: column; gap: .45em; padding: .8em .8em 1.1em; border-radius: var(--card-corner); color: var(--color-foreground-primary) !important; transition: transform .2s ease, box-shadow .2s ease; }
+.latest-img { width: 100%; aspect-ratio: 16 / 10; margin-bottom: .3em; }
+.latest-card .kind-line { padding: 0 .3em; }
+.latest-title { padding: 0 .3em; font-family: var(--font-stack--headings); font-weight: 600; font-size: var(--text); line-height: 1.3; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; } /* Latest's heading gives the gap below */
+.tile { display: flex; flex-direction: column; gap: .35em; padding: 1.6em 1.5em; border-radius: var(--card-corner); background: var(--color-background-secondary); color: var(--color-foreground-primary) !important; transition: transform .2s ease, box-shadow .2s ease; }
+.tile:hover { transform: scale(1.015); box-shadow: 0 10px 30px rgba(0, 0, 0, .08); }
+.tile-title { font-family: var(--font-stack--headings); font-size: var(--subtitle); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.tile-sub { font-size: var(--small); color: var(--color-foreground-secondary); flex: 1; }
+
+@media (max-width: 52em) {
+  .tiles, .latest { grid-template-columns: 1fr; }
+  .research-card { grid-template-columns: 1fr; gap: 1.5em; padding: 1.4em; }
+  .research-card.reverse .research-text { order: 0; } /* the image stacks below the text */
+}
+
+/* ---------- About me ---------- */
+.profile { display: grid; grid-template-columns: 140px 1fr; gap: 1.8em; align-items: center; margin: 1em 0 2em; }
+.avatar { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; }
+.profile-name { margin: 0; font-family: var(--font-stack--headings); font-size: var(--heading); font-weight: 700; letter-spacing: -0.02em; }
+.profile-pronouns { font-size: var(--small); font-weight: 400; letter-spacing: 0; color: var(--color-foreground-secondary); }
+.profile-role { margin: .1em 0 .7em; color: var(--color-foreground-secondary); }
+@media (min-width: 40.01em) { .profile-role { text-align: left; hyphens: manual; -webkit-hyphens: manual; } } /* too short a line to be justified */
+.profile-interests { display: flex; flex-wrap: wrap; gap: .4em; margin: 0; }
+.profile-interests span { font-size: var(--small); padding: .35em .9em; border-radius: 999px; background: var(--color-background-secondary); }
+/* Education, Experience and Awards: one entry below the other, each a small card with its paragraph to the right */
+.about-tl { margin: 1em 0 2em; }
+.about-entry { position: relative; display: grid; grid-template-columns: 15.5em 1fr; column-gap: 1.6em; margin-bottom: 1.6em; }
+.about-entry:last-child { margin-bottom: 0; } /* the next heading gives the gap */
+/* The card: logo, organization, dates, role, from the top. Its pastel is 9% of the institution's color, which
+   About me gives (<uab.svg #008539>); without one it is grey. A white one (#ffffff) gets a grey edge. */
+.about-card { padding: 1em; border-radius: var(--card-corner);
+  background: color-mix(in srgb, var(--institution, var(--color-foreground-muted)) 9%, var(--color-background-primary)); }
+.about-entry[style*="#ffffff" i] .about-card { box-shadow: inset 0 0 0 1px #c7c7cc; }
+.about-logo { display: block; width: 100%; height: 56px; margin-bottom: .7em; object-fit: contain; object-position: left center; } /* never cropped or stretched */
+.about-card-text p { margin: 0; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.about-org { font-weight: 600; line-height: 1.25; }
+.about-dates { font-size: var(--small); color: var(--color-foreground-secondary); }
+.about-role { margin-top: .3em; font-size: var(--small); line-height: 1.35; }
+.about-text p { margin: 0 0 .5em; }
+/* Beside its card, a paragraph starts level with the role, the card's last part. The card shares the rows of its entry
+   (subgrid): logo, organization, dates, role. The paragraph stands on the bottom of the role's row and is at least as
+   tall as it: a short one starts level with the role, and one that would pass the card's lower edge grows upward
+   instead. There is room for about six lines. It is not justified: in so narrow a column that opens wide gaps. */
+@media (min-width: 40.01em) {
+  .about-entry { grid-template-rows: repeat(4, auto); }
+  .about-card { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 4; }
+  .about-card-text { display: contents; }
+  .about-text { position: absolute; grid-column: 2; grid-row: 4; left: 0; right: 0; bottom: .4em; box-sizing: border-box; min-height: calc(100% - .4em); padding-top: .1em; }
+  .about-text p { text-align: left; hyphens: manual; -webkit-hyphens: manual; text-wrap: pretty; }
+  .about-text p:last-child { margin-bottom: 0; }
+}
+@media (max-width: 40em) { .about-entry { grid-template-columns: 1fr; row-gap: .6em; } } /* the paragraph stacks below the card */
+
+/* Where there is no right margin, the protein (Background art, below) fills an empty space of this page instead, in
+   full color and cut by the screen's edge. protein-small.jpg is protein.jpg, 900px wide: make it again if that changes.
+   On phones: beside the portrait. */
+@media (max-width: 40em) {
+  .profile { row-gap: 1.2em; }
+  .profile > :not(.avatar) { grid-column: 1 / -1; }
+  .profile::after { content: ""; grid-column: 2; grid-row: 1; align-self: stretch; margin: -1.6em calc(-1 * var(--side-margin)) -.8em 0; background: url("../images/backgrounds/protein-small.jpg") left center / auto 100% no-repeat; }
+}
+/* On tablets and narrow windows: at the right of the first heading, which moves down just enough for it to touch no text */
+@media (min-width: 40.01em) and (max-width: 82em) {
+  article:has(.profile) > section > section:first-of-type { --to-the-edge: calc((100vw - 100%) / 2); position: relative; padding-top: 2.5em; }
+  article:has(.profile) > section > section:first-of-type::before { content: ""; position: absolute; z-index: -1; pointer-events: none; top: -1.8em; right: calc(-1 * var(--to-the-edge)); width: 16em; height: 14em; background: url("../images/backgrounds/protein-small.jpg") left center / auto 100% no-repeat; }
+}
+@media (min-width: 63.01em) and (max-width: 82em) { /* with the 232px menu on the left, the edge is farther */
+  article:has(.profile) > section > section:first-of-type { --to-the-edge: calc(100vw - 232px - var(--side-margin) - 100%); }
+}
+
+/* Tables: Apple-like hairlines, no box */
+table.docutils { box-shadow: none; border-radius: 0; width: 100%; }
+table.docutils th { background: none; }
+article .table-wrapper.docutils.container { padding-left: 0; padding-right: 0; } /* a table's edges are the text's */
+/* Headers bold and centered, cells left-aligned (not justified): the Base's shared.css */
+table.docutils td, table.docutils th { border-left: none; border-right: none; border-bottom: 1px solid var(--color-background-border); padding: .35rem .5rem .35rem 0; }
+/* The languages on About me (the page with the .profile): the language in bold on the left, its level in grey on the
+   right, a thin line between rows. Centered, and narrower than the text, so each level is close to its language. The headers are
+   not shown, but a screen reader still reads them. */
+article:has(.profile) table.docutils { margin: 0 auto; max-width: 24em; font-size: var(--text); }
+article:has(.profile) table.docutils thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+article:has(.profile) table.docutils td { padding: .55em 0; }
+article:has(.profile) table.docutils tr:first-child td { border-top: 1px solid var(--color-background-border); }
+article:has(.profile) table.docutils td p { margin: 0; }
+article:has(.profile) table.docutils td:first-child p { font-weight: 600; text-align: left; }
+article:has(.profile) table.docutils td:last-child p { font-size: var(--small); color: var(--color-foreground-secondary); text-align: right; }
+
+/* ---------- Section overview: the Scientific stack, the TODO list, the Notes blocks ---------- */
+/* The stack is a plain Markdown list in the page: one block per field, in two columns, its name on top and
+   its items below it, shown as chips */
+.stack-chips > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4em 2em; margin: 1em 0 2em; padding: 0; list-style: none; }
+.stack-chips > ul > li { display: flex; flex-direction: column; gap: .5em; margin: 0; }
+.stack-chips > ul > li > p { margin: 0; font-size: var(--text); text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.stack-chips strong { font-weight: 600; color: var(--group); }
+/* Each group has its own color, for its name and, very light, its chips. The colors go by the groups' order. */
+.stack-chips > ul > li:nth-child(6n + 1) { --group: #7d3bd6; }
+.stack-chips > ul > li:nth-child(6n + 2) { --group: #0a7c8c; }
+.stack-chips > ul > li:nth-child(6n + 3) { --group: #b03a63; }
+.stack-chips > ul > li:nth-child(6n + 4) { --group: #55606e; }
+.stack-chips > ul > li:nth-child(6n + 5) { --group: #8a4f7d; }
+.stack-chips > ul > li:nth-child(6n + 6) { --group: #6d6a1f; }
+/* The TODO list is a plain Markdown list too, shown as one row of chips, dashed: not learned yet */
+.stack-chips ul ul, .todo-chips > ul { display: flex; flex-wrap: wrap; gap: .4em; margin: 0; padding: 0; list-style: none; }
+.todo-chips > ul { margin: 1em 0 2em; }
+.stack-chips ul ul li, .todo-chips li { margin: 0; }
+.stack-chips ul ul p, .todo-chips p { margin: 0; font-size: var(--small); padding: .35em .9em; border-radius: 999px; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.stack-chips ul ul p { background: color-mix(in srgb, var(--group) 10%, var(--color-background-primary)); }
+.content .todo-chips p { margin: 0; border: 1px dashed #b4b4bb; color: var(--color-foreground-secondary); } /* .content, to win over Furo's margins of a list's paragraphs */
+@media (max-width: 40em) { .stack-chips > ul { grid-template-columns: 1fr; } } /* one column on phones */
+/* A chip that is a link keeps the chip's color */
+.stack-chips ul ul a, .todo-chips a { color: inherit; text-decoration: none; }
+.stack-chips ul ul a:hover, .todo-chips a:hover { color: var(--accent); }
+.ref-placeholder { color: var(--color-foreground-muted); font-style: italic; }
+/* One Notes block per Notes Category, with its Tools' small logos */
+.notes-tiles { margin-top: 1.5em; }
+@media (min-width: 40.01em) and (max-width: 52em) { .notes-tiles { grid-template-columns: repeat(2, 1fr); } } /* one per row would be mostly empty */
+.ntile-logos { display: flex; flex-wrap: wrap; align-items: center; gap: .55em; margin: .5em 0 .2em; flex: 1; }
+.ntile-logo { height: 26px; width: auto; max-width: 64px; object-fit: contain; }
+
+/* ---------- Notes page: a grid of Tool tiles under each Notes Category, name and logo only ---------- */
+.tool-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1em; margin: 1em 0 1em; }
+.cat-lede { color: var(--color-foreground-secondary); margin: -.4em 0 0; }
+.tool-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8em; aspect-ratio: 1 / 1; padding: 1em; border-radius: var(--card-corner); background: var(--color-background-secondary); color: var(--color-foreground-primary) !important; text-decoration: none; text-align: center; transition: transform .2s ease, box-shadow .2s ease; }
+a.tool-tile:hover { transform: scale(1.03); box-shadow: 0 10px 30px rgba(0, 0, 0, .08); }
+.tool-logo-box { display: flex; align-items: center; justify-content: center; height: 64px; width: 80%; }
+.tool-logo { max-height: 100%; max-width: 100%; object-fit: contain; }
+.tool-tile-name { font-family: var(--font-stack--headings); font-size: var(--text); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+/* Not linked (always on the Public site): grey and not clickable, no label */
+.tool-tile.off { cursor: default; }
+.tool-tile.off .tool-logo { filter: grayscale(1); opacity: .35; }
+.tool-tile.off .tool-tile-name { color: var(--color-foreground-muted); }
+@media (max-width: 52em) { .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 30em) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Remarks (Local site only): one link per Remark, in placement.yaml's order, in LaTeX's typewriter
+   font, so each reads as a link: in a row, well apart, or, with vertical: true, one per line. The font is Latin Modern Mono (lmmono10-regular.otf, beside this file, from CTAN, GUST Font
+   License), shipped with the site so it shows offline and on the iPad too. */
+@font-face { font-family: "Latin Modern Mono"; src: url("lmmono10-regular.otf") format("opentype"); font-weight: normal; font-style: normal; }
+.remarks { margin: 0 0 1.5em; }
+.remarks-list { display: flex; flex-wrap: wrap; gap: .4em 2.4em; font-family: "Latin Modern Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text); }
+.remarks-list.vertical { flex-direction: column; gap: .35em; }
+a.remark { color: var(--color-brand-content); text-decoration: none; }
+a.remark:hover { text-decoration: underline; }
+.remark.off { color: var(--color-foreground-muted); cursor: default; }
+
+
+/* ---------- Background art: a past project's protein in the right margin ---------- */
+/* It belongs to the top of the page and scrolls away with it. The page's own background stays on <html>,
+   so the art can sit between it and the content (z-index -1). */
+body { background: transparent; }
+/* So <html> must paint it: without this, the browser's own canvas showed through, white on a light system
+   but black on a dark one, behind light text boxes and dark text. Furo's colors are variables of <body>, out
+   of <html>'s reach, so this is the light background itself (--color-background-primary, conf.py); the site
+   is light only for now, and color-scheme keeps the browser's own parts (scrollbars, form fields) light. */
+html { background: #ffffff; color-scheme: light; }
+html { scroll-behavior: auto; } /* website.js slides the page to a section, faster than Furo's smooth scroll */
+.main { position: relative; overflow-x: clip; }
+/* It starts at the text column's edge (46em of text, padded 3em each side: 52em from the left of .main), in one modest
+   size at every width; the window's edge may cut it. A Details page whose Card has a Margin figure shows that figure
+   instead (.details-art), starting at the same place but shown whole: at most as wide as the margin, less 1em before
+   the window's edge. Every render keeps its full colors: none is see-through. */
+.main::before, .details-art { position: absolute; z-index: -1; pointer-events: none; top: 20em; left: 52em; }
+.main::before { content: ""; width: 28em; aspect-ratio: 1600 / 1152;
+  background: url("../images/backgrounds/protein.jpg") left center / contain no-repeat; }
+.details-art { font-size: 1rem; /* its em is .main's, not the article's */ width: min(calc(100% - 53em), 24em); height: auto; max-width: none; }
+/* Not on the Homepage: its photos and wider column already fill that space. Not on the Timeline: each Card
+   has its own Margin figure. Not on a Details page with a Margin figure: the figure replaces it. */
+.main:has(.hero)::before { display: none; }
+.main:has(.tl)::before { display: none; }
+.main:has(.details-art)::before { display: none; }
+
+/* The Margin figure of a Card on the Timeline, and of an About me entry: in the right margin too, from the text
+   column's edge (.content pads the text by 3rem), centered on its Card or entry and shown whole, at most as wide as
+   the margin (the window without the 232px menu and the 52rem of text) less 1rem before the window's edge */
+.tl-margin, .about-margin { position: absolute; z-index: -1; pointer-events: none;
+  top: 50%; transform: translateY(-50%); left: calc(100% + 3rem);
+  width: min(calc(100vw - 232px - 53rem), 24rem); height: auto; max-width: none; }
+.tl-margin { top: calc(50% + 1em); } /* on the Card, not on its date too */
+
+/* Without the right-hand sidebar (narrower than 82em: narrow windows, tablets and phones) there is no right margin.
+   A Card's Margin figure then stands below the Card, and below the text of its Details page. About me shows none. */
+@media (max-width: 82em) {
+  .main::before, .about-margin { display: none; }
+  .details-art, .tl-margin { position: static; transform: none; display: block; width: 100%; max-width: 26em; margin: 1.5em auto 0; }
+  .tl-margin { margin-top: 1em; }
+}
+
+/* The right-hand sidebar is see-through; only its list of contents is frosted glass, so it stays readable
+   where it crosses the art */
+.toc-drawer { background: transparent; } .toc-title, .toc-tree .reference:hover { font-weight: 700; }
+.toc-sticky { height: auto; max-height: 100vh; overflow-y: auto; margin-top: 1rem; border-radius: 14px; background: color-mix(in srgb, var(--color-background-primary) 55%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+
+/* On narrower windows, tablets and phones the list of contents is a white panel that its button opens. It is solid,
+   not frosted glass, and only its opacity and transform change: a phone draws both smoothly.
+   The space above the panel covers the button: a tap goes through it (pointer-events), so a second tap on the
+   button closes the panel. */
+@media (max-width: 82em) {
+  .toc-drawer { right: 0; height: auto; padding: 0 .6rem; border-left: none; opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translateY(-.4rem) scale(.96); transform-origin: top right; transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+  #__toc:checked ~ .page .toc-drawer { opacity: 1; visibility: visible; transform: none; }
+  .toc-sticky { pointer-events: auto; position: static; margin-top: 3.6rem; background: var(--color-background-primary); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
+    max-height: calc(100vh - 6rem); max-height: calc(100dvh - 6rem); } /* dvh leaves out a phone browser's own toolbars; older browsers use vh */
+  .toc-overlay { background-color: rgba(0, 0, 0, .2); }
+}
+/* The menu on the left slides in over the page. It moves by transform, which a phone draws smoothly. */
+@media (max-width: 63em) {
+  .sidebar-drawer { left: 0; transform: translateX(-100%); visibility: hidden; transition: transform .3s ease, visibility .3s; }
+  #__navigation:checked ~ .page .sidebar-drawer { transform: none; visibility: visible; }
+}
+/* The gray shade behind either of them keeps its size until it has faded out (Furo removes it at once), and does not
+   flash when tapped. While it fades, taps go through it: a second one would open the menu again. */
+.overlay { transition: opacity .3s ease, width 0s .3s, height 0s .3s; pointer-events: none; -webkit-tap-highlight-color: transparent; }
+:is(#__navigation:checked ~ .sidebar-overlay, #__toc:checked ~ .toc-overlay) { transition: opacity .3s ease, width 0s, height 0s; pointer-events: auto; }
+
+/* ---------- The end of every page: small molecules with their orbitals ---------- */
+/* Behind the content, across the whole window, under the sidebar too. Its height follows the window's width,
+   within limits (9.4vw is the shape of the image, 3840 x 360); the image is held by its top edge, so what does not
+   fit is cut off below and at the sides. Drawn by molecule_banner.py of the mo-visualization repo. */
+.page { --molecules-height: clamp(7rem, 9.4vw, 13rem); position: relative; }
+.page::after { content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 0; right: 0; bottom: 0; height: var(--molecules-height);
+  background: url("../images/backgrounds/molecules.jpg") center top / cover no-repeat; }
+.main { padding-bottom: var(--molecules-height); }
+.main .bottom-of-page { padding-bottom: .4rem; } /* the credits stand right above the molecules */
+/* On a short page, room for the protein or figure of the right margin, which ends about 41em from the top */
+@media (min-width: 82.01em) { .main:not(:has(.hero, .tl)) { box-sizing: content-box; min-height: 42em; } }
+@media print { .page::after { display: none; } .main { padding-bottom: 0; } }
+/* The sidebar is frosted glass, like the list of contents above. Over white, this gray looks the same as the
+   sidebar's own color (--color-sidebar-background, conf.py). Not on small screens, where the sidebar slides over the text. */
+@media (min-width: 63.01em) {
+  .sidebar-drawer { background: rgb(238 238 242 / .6); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+}
+
+/* ---------- Code blocks: the Base's shared.css (frame, fill, language label, copy button) ---------- */
+/* Their code's size is --small (Type, above); their labels' too (--code-label-size, at the top). */

@@ -1,0 +1,85 @@
+/* What the main site shares with every Notes Site and the Remarks: code
+   blocks, sidebar links, table headers. Loaded before notes.css here, and
+   before website.css on the main site, which sets the two sizes below to its
+   own --small (--code-label-size, --sidebar-link-size). The main site is
+   light only: the dark colors are inert there. */
+
+/* ---------- Code blocks (FORMATTING.md, 1.9) ---------- */
+/* A very light grey fill and a thin frame, with rounded corners, in light
+   and dark mode. The colors of the code itself are pygments_style (and
+   pygments_dark_style) in conf.py; the copy button is sphinx-copybutton's. */
+body {
+  --code-fill: #fafafb;      --code-frame: #ececf0;
+  --code-label: #9a9aa1;
+}
+body[data-theme="dark"] {
+  --code-fill: #272822;      --code-frame: #3a3a36;
+  --code-label: #8f8f88;
+}
+@media (prefers-color-scheme: dark) {
+  body:not([data-theme="light"]) {
+    --code-fill: #272822;    --code-frame: #3a3a36;
+    --code-label: #8f8f88;
+  }
+}
+article div[class*="highlight-"] > div.highlight {
+  position: relative;
+  background: var(--code-fill);
+  border: 1px solid var(--code-frame);
+  border-radius: 16px;
+  overflow: hidden;
+}
+article div[class*="highlight-"] > div.highlight pre { background: transparent; border: 0; padding: .95em 1.2em; }
+
+/* The language of a block, small, at its top right; nothing else heads a
+   block. It fades out under the pointer, where the copy button appears. */
+article div[class*="highlight-"] > div.highlight::after {
+  position: absolute; top: .5rem; right: .85rem;
+  font: 600 var(--code-label-size, .66rem)/1 var(--font-stack--monospace); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--code-label);
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+article .highlight-python > div.highlight::after,
+article .highlight-ipython3 > div.highlight::after { content: "Python"; }
+article .highlight-sh > div.highlight::after,
+article .highlight-bash > div.highlight::after,
+article .highlight-console > div.highlight::after { content: "Shell"; }
+article .highlight-fortran > div.highlight::after { content: "Fortran"; }
+article .highlight-fortranfixed > div.highlight::after { content: "Fortran 77"; }
+article .highlight-make > div.highlight::after { content: "Makefile"; }
+article .highlight-toml > div.highlight::after { content: "TOML"; }
+article .highlight-yaml > div.highlight::after { content: "YAML"; }
+article .highlight-markdown > div.highlight::after { content: "Markdown"; }
+/* Output (```output, :language: output), and a notebook cell's output
+   (myst-ansi, merged into one block per cell). */
+article .highlight-output > div.highlight::after,
+article .highlight-myst-ansi > div.highlight::after { content: "Output"; }
+article div[class*="highlight-"] > div.highlight:hover::after { opacity: 0; }
+@media (hover: none) {
+  article div[class*="highlight-"] > div.highlight::after { opacity: 0; }
+}
+/* The copy button, in the same corner, fades in. */
+article button.copybtn { top: .35rem; right: .45rem; border-radius: 8px; transition: opacity .3s ease, background .3s ease, border-color .3s ease; }
+/* Line numbers, muted. */
+article .highlight .linenos { color: var(--code-label); padding-right: 1.1em; user-select: none; }
+
+/* ---------- Sidebar links ---------- */
+.sidebar-tree .reference { border-radius: 8px; margin: 1px .6rem; width: calc(100% - 1.2rem); padding: .42rem .7rem; font-size: var(--sidebar-link-size, .92rem); transition: background .3s ease, color .3s ease, padding-left .3s cubic-bezier(.2, .8, .2, 1); }
+/* A link slides a little to the right under the pointer. Its right padding
+   shrinks by as much, so its text keeps its width and a long title never
+   re-wraps. */
+.sidebar-tree .reference:hover { padding-left: .95rem; padding-right: .45rem; color: var(--color-brand-content); }
+/* Furo bolds the Section of the current page: its title would re-wrap. */
+.sidebar-tree .current > .reference { font-weight: inherit; }
+/* The current page: emphasized by a thicker stroke, not bold, so its text
+   keeps its width and never re-wraps; a short bar of the accent color at its left. */
+.sidebar-tree .current-page > .reference { position: relative; -webkit-text-stroke: .35px currentColor; color: var(--color-foreground-primary); background: var(--color-background-primary); box-shadow: 0 1px 3px rgba(0, 0, 0, .07); }
+.sidebar-tree .current-page > .reference::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 3px; border-radius: 3px; background: var(--color-brand-content); }
+
+/* ---------- Table headers (FORMATTING.md, 1.7) ---------- */
+/* Cells left-aligned, not justified: too narrow to justify well. Headers
+   always bold and centered. A column aligned in the Markdown table (|:---|)
+   keeps its own alignment, which outranks these rules. */
+article td p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+article th, article th p { text-align: center; font-weight: 700; hyphens: manual; -webkit-hyphens: manual; }
