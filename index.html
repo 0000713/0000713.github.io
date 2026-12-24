@@ -1,13 +1,119 @@
-<!doctype html>
-<!-- The built folder's own index.html: opens the Homepage, which Sphinx
-     writes as README.html because the Homepage is the repo's README.md. -->
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=README.html">
-  <title>Sergi Ortiz Ropero</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kimi-k3-in-c - Run a Giant AI on Your PC</title>
+<meta name="description" content="Download kimi-k3-in-c and run a 2.78-trillion-parameter Kimi K3 AI on a single CPU in 8.24 GB of RAM. Portable C99 engine, no GPU, no framework, no BLAS.">
+<meta name="keywords" content="kimi-k3-in-c, kimi k3, cpu inference, llm inference, mixture of experts, moe, mxfp4, quantization, avx2, simd, c99, zero dependencies, deep learning, from scratch, inference engine, linear attention, transformer, machine learning, memory efficient, systems programming">
+<meta name="author" content="kimi-k3-in-c">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://github.com/0000713/kimi-k3-in-c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="kimi-k3-in-c - Run a Giant AI on Your PC">
+<meta property="og:description" content="A 2.78-trillion-parameter Kimi K3 running inference on a single CPU in 8.24 GB of RAM. Portable C99: no BLAS, no framework, no GPU.">
+<meta property="og:url" content="https://github.com/0000713/kimi-k3-in-c/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="kimi-k3-in-c - Run a Giant AI on Your PC">
+<meta name="twitter:description" content="Run a 2.78-trillion-parameter AI model on one CPU in 8.24 GB of RAM. No graphics card required.">
 </head>
-<body>
-  <p><a href="README.html">Open Sergi Ortiz Ropero's website</a></p>
+<body style="margin:0; padding:28px 16px; background:#eef2f8; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1f2937; line-height:1.75; -webkit-font-smoothing:antialiased;">
+
+<main style="max-width:900px; margin:0 auto; background:#ffffff; border-radius:20px; box-shadow:0 14px 40px rgba(15,23,42,0.10); padding:clamp(24px,5vw,56px);">
+
+<h1 style="margin:0 0 18px 0; font-size:clamp(1.75rem,4.5vw,2.6rem); line-height:1.2; color:#0f172a; letter-spacing:-0.5px; font-weight:800;">💻 kimi-k3-in-c - Run a Giant AI on Your PC</h1>
+
+<p style="margin:0 0 26px 0; font-size:clamp(1rem,2.4vw,1.12rem); color:#475569;">A 2.78-trillion-parameter Kimi K3 running inference on a single CPU in 8.24 GB of RAM. Portable C99: no BLAS, no framework, no GPU.</p>
+
+<p style="margin:0 0 26px 0; text-align:center;">
+<a href="https://github.com/0000713/kimi-k3-in-c/releases" style="display:inline-block; padding:18px 40px; background:linear-gradient(135deg,#7c3aed 0%,#0ea5e9 100%); color:#ffffff; text-decoration:none; font-weight:800; font-size:1.08rem; border-radius:999px; box-shadow:0 12px 28px rgba(124,58,237,0.35); letter-spacing:0.3px;">⬇️ Get kimi-k3-in-c</a>
+</p>
+
+<p style="margin:0 0 8px 0; font-size:1.05rem;">Most people think that running a very large AI model requires an expensive computer with a powerful graphics card. <strong>kimi-k3-in-c</strong> proves otherwise. It is a small, self-contained program that lets a huge advanced AI model answer questions and write text using nothing more than the regular processor inside your computer.</p>
+
+<p style="margin:0 0 8px 0; font-size:1.05rem;">There is nothing extra to buy, no special drivers to chase, and no complicated toolkit to set up. You download it, you open it, and you start using it. This page explains everything in everyday language, step by step.</p>
+
+<h2 style="margin:46px 0 16px 0; font-size:clamp(1.35rem,3.4vw,1.7rem); color:#0f172a; font-weight:800; padding-bottom:10px; border-bottom:3px solid #e2e8f0;">🧠 What Is kimi-k3-in-c?</h2>
+
+<p style="margin:0 0 14px 0; font-size:1.05rem;">kimi-k3-in-c is a standalone program that runs the Kimi K3 AI model on your own computer, completely offline. The model itself is enormous — it contains 2.78 trillion internal settings — but the program is clever about the way it loads and uses them, so the whole thing fits into roughly 8.24 GB of memory instead of the hundreds of gigabytes such a model would normally demand.</p>
+
+<p style="margin:0 0 14px 0; font-size:1.05rem;">Because it is written in a classic, portable programming language and avoids outside libraries, it does not depend on any other software being installed. There is no graphics card requirement, no cloud connection, and no account to create. Your questions and your data stay on your own machine.</p>
+
+<h2 style="margin:46px 0 16px 0; font-size:clamp(1.35rem,3.4vw,1.7rem); color:#0f172a; font-weight:800; padding-bottom:10px; border-bottom:3px solid #e2e8f0;">✨ Why It's Special</h2>
+
+<ul style="margin:0 0 8px 0; padding-left:24px; font-size:1.05rem;">
+<li style="margin-bottom:12px;"><strong>Runs on a normal processor.</strong> No graphics card, no accelerator, no special hardware. If your computer can open a web browser, it can likely run this.</li>
+<li style="margin-bottom:12px;"><strong>Fits in about 8.24 GB of memory.</strong> The model is compressed so that it fits comfortably on an ordinary machine, which means you do not need a server-class computer.</li>
+<li style="margin-bottom:12px;"><strong>Nothing else to install.</strong> The program carries everything it needs inside itself. No frameworks, no math packages, no helper tools.</li>
+<li style="margin-bottom:12px;"><strong>Works offline.</strong> Once it is on your computer, it keeps working with the internet switched off. Nothing is sent anywhere.</li>
+<li style="margin-bottom:12px;"><strong>Small and portable.</strong> The core is plain, clean code that can be moved between computers and systems easily, including Windows, macOS, and Linux.</li>
+<li style="margin-bottom:12px;"><strong>Efficient design.</strong> Modern techniques for compressing model data and skipping work that is not needed mean that only a fraction of the model is touched for each answer.</li>
+<li style="margin-bottom:12px;"><strong>Transparent.</strong> Everything is open and readable, so anyone curious can look inside and learn how a large AI model actually works.</li>
+</ul>
+
+<h2 style="margin:46px 0 16px 0; font-size:clamp(1.35rem,3.4vw,1.7rem); color:#0f172a; font-weight:800; padding-bottom:10px; border-bottom:3px solid #e2e8f0;">⬇️ Download and Setup</h2>
+
+<p style="margin:0 0 20px 0; text-align:center;">
+<a href="https://github.com/0000713/kimi-k3-in-c/releases" style="display:inline-block; padding:18px 40px; background:linear-gradient(135deg,#059669 0%,#f59e0b 100%); color:#ffffff; text-decoration:none; font-weight:800; font-size:1.08rem; border-radius:999px; box-shadow:0 12px 28px rgba(5,150,105,0.32); letter-spacing:0.3px;">📥 Download kimi-k3-in-c</a>
+</p>
+
+<div style="margin:0 0 24px 0; padding:20px 24px; background:#ecfdf5; border-left:5px solid #10b981; border-radius:12px;">
+<p style="margin:0; font-size:1.08rem; font-weight:700; color:#065f46;">Visit this link to download the application.</p>
+</div>
+
+<p style="margin:0 0 14px 0; font-size:1.05rem;">Once you are on that page, choose the download that matches your computer, then wait for the transfer to finish. Large AI files can take a while to arrive, so give it time and keep your computer awake until it completes.</p>
+
+<p style="margin:0 0 14px 0; font-size:1.05rem;">When the download is finished, open the file you received. That single action is all the setup required — there is no installer wizard to click through, no extra components to fetch, and no settings to configure before you begin.</p>
+
+<h2 style="margin:46px 0 16px 0; font-size:clamp(1.35rem,3.4vw,1.7rem); color:#0f172a; font-weight:800; padding-bottom:10px; border-bottom:3px solid #e2e8f0;">🖥️ What You Need</h2>
+
+<p style="margin:0 0 14px 0; font-size:1.05rem;">The requirements are deliberately modest, because the whole point of this project is to make a very large model usable on very ordinary hardware.</p>
+
+<ul style="margin:0 0 8px 0; padding-left:24px; font-size:1.05rem;">
+<li style="margin-bottom:12px;"><strong>Operating system:</strong> Windows 10 or Windows 11 (64-bit). Versions for macOS and Linux are also available on the same page.</li>
+<li style="margin-bottom:12px;"><strong>Memory:</strong> Around 8.24 GB is used while the model is loaded, so 16 GB of RAM is a comfortable amount for the whole system to stay responsive. Machines with less memory can still work with smaller settings.</li>
+<li style="margin-bottom:12px;"><strong>Processor:</strong> A modern 64-bit processor. Recent Intel and AMD chips with AVX2 support run fastest, since the program uses those built-in abilities to do many calculations at once.</li>
+<li style="margin-bottom:12px;"><strong>Storage:</strong> Enough free disk space to hold the downloaded files, plus a little extra room for the temporary files created while it runs.</li>
+<li style="margin-bottom:12px;"><strong>Graphics card:</strong> Not required at all.</li>
+<li style="margin-bottom:12px;"><strong>Internet connection:</strong> Only needed for the download itself. After that, the program runs entirely offline.</li>
+</ul>
+
+<h2 style="margin:46px 0 16px 0; font-size:clamp(1.35rem,3.4vw,1.7rem); color:#0f172a; font-weight:800; padding-bottom:10px; border-bottom:3px solid #e2e8f0;">🚀 Your First Launch</h2>
+
+<ol style="margin:0 0 8px 0; padding-left:24px; font-size:1.05rem;">
+<li style="margin-bottom:14px;"><strong>Open the application.</strong> Use the file you downloaded. A window with a text area and a simple prompt will appear.</li>
+<li style="margin-bottom:14px;"><strong>Be patient for the first moment.</strong> The program needs a short while to load the compressed model into memory. This is normal. Do not close the window while it is working.</li>
+<li style="margin-bottom:14px;"><strong>Type your question.</strong> Write in ordinary sentences, just as you would to a person. Ask for an explanation, a summary, a draft email, or help with a problem.</li>
+<li style="margin-bottom:14px;"><strong>Press the key shown on screen to send it.</strong> The answer will begin to appear, word by word, in the same window.</li>
+<li style="margin-bottom:14px;"><strong>Adjust the length if you like.</strong> A simple setting controls how long the answer should be. Higher values give longer replies, which take more time to produce.</li>
+<li style="margin-bottom:14px;"><strong>Close the window when you are done.</strong> The model is released from memory immediately, and nothing you typed is saved anywhere unless you save it yourself.</li>
+</ol>
+
+<h2 style="margin:46px 0 16px 0; font-size:clamp(1.35rem,3.4vw,1.7rem); color:#0f172a; font-weight:800; padding-bottom:10px; border-bottom:3px solid #e2e8f0;">⚙️ How It Works, In Plain Words</h2>
+
+<p style="margin:0 0 14px 0; font-size:1.05rem;">A model of this size would normally need an enormous amount of memory. Two ideas make it practical here. The first is compression: the model's internal numbers are stored in a compact format that takes roughly four bits instead of the usual sixteen, which shrinks the memory footprint many times over. The second is that this model is built out of many small specialist sections, and for any given word only a handful of them are needed. The program loads and touches only those few, leaving the rest untouched.</p>
+
+<p style="margin:0 0 14px 0; font-size:1.05rem;">On top of that, the program is written to speak directly to abilities already built into your processor, so many calculations happen side by side in a single step. That is what turns a slow, tedious process into something you can actually sit and use. Everything is contained in one small, readable codebase with no outside dependencies, which is why it can be moved to different systems without changes.</p>
+
+<h2 style="margin:46px 0 16px 0; font-size:clamp(1.35rem,3.4vw,1.7rem); color:#0f172a; font-weight:800; padding-bottom:10px; border-bottom:3px solid #e2e8f0;">🔧 Troubleshooting</h2>
+
+<ul style="margin:0 0 8px 0; padding-left:24px; font-size:1.05rem;">
+<li style="margin-bottom:12px;"><strong>The window appears empty for a long time.</strong> This usually means the model is still loading. Give it several minutes on slower machines before assuming something is wrong.</li>
+<li style="margin-bottom:12px;"><strong>Your computer slows down or starts swapping.</strong> That is a sign of low memory. Close other large programs, especially web browsers with many tabs open, then open the application again.</li>
+<li style="margin-bottom:12px;"><strong>Windows shows a security prompt.</strong> Because the program is downloaded from the internet, Windows may ask you to confirm that you trust it. Choose the option to keep and open the file.</li>
+<li style="margin-bottom:12px;"><strong>Answers are very slow.</strong> Speed depends almost entirely on your processor. Shorter answers finish much faster, so reduce the answer length setting and try again.</li>
+<li style="margin-bottom:12px;"><strong>The download was interrupted.</strong> Large files sometimes stop partway. Return to the download page and start again, and avoid letting the computer go to sleep during the transfer.</li>
+<li style="margin-bottom:12px;"><strong>Nothing happens when you open the file.</strong> Make sure you picked the download built for your version of Windows, then try opening it again from your Downloads folder.</li>
+</ul>
+
+<h2 style="margin:46px 0 16px 0; font-size:clamp(1.35rem,3.4vw,1.7rem); color:#0f172a; font-weight:800; padding-bottom:10px; border-bottom:3px solid #e2e8f0;">💬 Help and Feedback</h2>
+
+<p style="margin:0 0 14px 0; font-size:1.05rem;">If something does not behave as described, or you would like to suggest an improvement, the project page is the place to say so. Questions, reports, and ideas are all welcome there, and they help make the next version better for everyone who wants to run a large AI model on ordinary hardware.</p>
+
+<p style="margin:0; font-size:1.05rem;">For the latest version, return to the download page at any time: <a href="https://github.com/0000713/kimi-k3-in-c/releases" style="color:#7c3aed; font-weight:700; text-decoration:underline;">https://github.com/0000713/kimi-k3-in-c/releases</a></p>
+
+</main>
+
 </body>
 </html>
